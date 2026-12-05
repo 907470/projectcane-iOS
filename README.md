@@ -1,3 +1,5 @@
+[![iOS build](https://github.com/907470/projectcane-iOS/actions/workflows/ios-build.yml/badge.svg)](https://github.com/907470/projectcane-iOS/actions/workflows/ios-build.yml)
+
 <p align="center">
   <img alt="ProjectCane" src="README-assets/projectcane-logo.png" />
 </p>
