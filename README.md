@@ -1,3 +1,8 @@
+As a disclosure, this iOS port heavily relies on AI, if you don’t enjoy content like this, feel free to look elsewhere. The iOS ports I make are for my own purposes of just enjoying the games on my phone and not about the coding journey as I navigate my own personal life and job…
+
+BUT if you do enjoy this,
+please let me know and assist me in debugging!
+
 [![iOS build](https://github.com/907470/projectcane-iOS/actions/workflows/ios-build.yml/badge.svg)](https://github.com/907470/projectcane-iOS/actions/workflows/ios-build.yml)
 
 <p align="center">
