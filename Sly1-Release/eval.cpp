@@ -5,6 +5,7 @@
 #include "spaprops.h"
 #include <cstdio>
 #include <cstring>
+#include <string>
 #include "cane_trace.h"
 
 int g_caneTraceEval = 0;
@@ -784,6 +785,41 @@ CRef RefEvalImport(CPair* ppair, CFrame* pframe)
     return ret;
 }
 
+static void CaneDumpRef(const CRef& r, int depth, std::string& out)
+{
+    if (out.size() > 900)
+        return;
+    switch (r.m_tagk)
+    {
+        case TAGK_Symid:
+        {
+            const int id = static_cast<int>(r.m_symid);
+            if (g_psw != nullptr && id >= 0 && static_cast<size_t>(id) < g_psw->mpsymidachz.size())
+                out += g_psw->mpsymidachz[id];
+            else
+                out += "sym" + std::to_string(id);
+            break;
+        }
+        case TAGK_S32: out += std::to_string(r.m_n); break;
+        case TAGK_F32: out += std::to_string(r.m_g); break;
+        case TAGK_Bool: out += r.m_bool ? "#t" : "#f"; break;
+        case TAGK_Bifk: out += "bif" + std::to_string(static_cast<int>(r.m_bifk)); break;
+        case TAGK_Pair:
+        {
+            if (depth > 7) { out += "(...)"; break; }
+            out += "(";
+            for (CPair* pp = r.m_ppair.get(); pp != nullptr; pp = pp->m_ppairNext.get())
+            {
+                CaneDumpRef(pp->m_ref, depth + 1, out);
+                if (pp->m_ppairNext) out += " ";
+            }
+            out += ")";
+            break;
+        }
+        default: out += "<tag" + std::to_string(static_cast<int>(r.m_tagk)) + ">"; break;
+    }
+}
+
 CRef RefEvalApply(CPair* ppair, CFrame* pframe)
 {
     CRef ret;
@@ -1076,6 +1112,16 @@ CRef RefEvalApply(CPair* ppair, CFrame* pframe)
             formal = formal->m_ppairNext.get();
         }
 
+        if (g_caneTraceEval > 0 && cane_trace::Enabled())
+        {
+            std::string txt;
+            for (CPair* pp = proc->m_ppairCodeExpr; pp != nullptr; pp = pp->m_ppairNext.get())
+            {
+                CaneDumpRef(pp->m_ref, 0, txt);
+                txt += " ; ";
+            }
+            CANE_TRACE("eval proc body: %s", txt.c_str());
+        }
         ret = RefEvalLambdaBody(proc->m_ppairCodeExpr, callFrame.get());
 
     }
