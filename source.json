@@ -1,0 +1,168 @@
+{
+  "name": "ProjectCane",
+  "identifier": "com.projectcane.source",
+  "subtitle": "Sly Cooper and the Thievius Raccoonus, iOS port",
+  "description": "Unofficial iOS build of ProjectCane. You must supply your own game disc image; no game data is included.",
+  "iconURL": "https://raw.githubusercontent.com/907470/projectcane-iOS/ios-port/ios/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+  "website": "https://github.com/907470/projectcane-iOS",
+  "apps": [
+    {
+      "name": "ProjectCane",
+      "bundleIdentifier": "com.projectcane.ios",
+      "developerName": "ProjectCane iOS port",
+      "subtitle": "Sly 1 PC port for iPhone",
+      "localizedDescription": "Fan-made iOS port of ProjectCane. Bring your own NTSC-U disc image; the game extracts its assets on the device.",
+      "iconURL": "https://raw.githubusercontent.com/907470/projectcane-iOS/ios-port/ios/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+      "tintColor": "1B2A4A",
+      "category": "games",
+      "version": "0.1.190",
+      "versionDate": "2026-12-12T11:06:30Z",
+      "versionDescription": "- trace: log error returns in RefEvalApply (8619a0b)",
+      "downloadURL": "https://github.com/907470/projectcane-iOS/releases/download/v0.1.190/ProjectCane-v0.1.190-unsigned.ipa",
+      "size": 13925328,
+      "minOSVersion": "15.0",
+      "versions": [
+        {
+          "version": "0.1.190",
+          "buildVersion": "0.1.190",
+          "date": "2026-12-12T11:06:30Z",
+          "localizedDescription": "- trace: log error returns in RefEvalApply (8619a0b)",
+          "downloadURL": "https://github.com/907470/projectcane-iOS/releases/download/v0.1.190/ProjectCane-v0.1.190-unsigned.ipa",
+          "size": 13925328,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.1.189",
+          "buildVersion": "0.1.189",
+          "date": "2026-12-12T10:29:52Z",
+          "localizedDescription": "- trace: report asegs containing van door sfx at load (55821e7)",
+          "downloadURL": "https://github.com/907470/projectcane-iOS/releases/download/v0.1.189/ProjectCane-v0.1.189-unsigned.ipa",
+          "size": 13924766,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.1.188",
+          "buildVersion": "0.1.188",
+          "date": "2026-12-12T04:22:30Z",
+          "localizedDescription": "- trace: log sound effect ids played by aseg events (1cd54aa)",
+          "downloadURL": "https://github.com/907470/projectcane-iOS/releases/download/v0.1.188/ProjectCane-v0.1.188-unsigned.ipa",
+          "size": 13931838,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.1.187",
+          "buildVersion": "0.1.187",
+          "date": "2026-12-11T13:21:35Z",
+          "localizedDescription": "- trace: log skipped aseg channels (target not found / strip dropped) (3cc8817)",
+          "downloadURL": "https://github.com/907470/projectcane-iOS/releases/download/v0.1.187/ProjectCane-v0.1.187-unsigned.ipa",
+          "size": 13930299,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.1.186",
+          "buildVersion": "0.1.186",
+          "date": "2026-12-11T10:47:28Z",
+          "localizedDescription": "- trace: object option ops (set-o/get-o/ensure-o) in splice callbacks (671f881)",
+          "downloadURL": "https://github.com/907470/projectcane-iOS/releases/download/v0.1.186/ProjectCane-v0.1.186-unsigned.ipa",
+          "size": 13927878,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.1.185",
+          "buildVersion": "0.1.185",
+          "date": "2026-12-11T08:29:14Z",
+          "localizedDescription": "- trace: rotation goal vs current for actsegs (bebfd92)",
+          "downloadURL": "https://github.com/907470/projectcane-iOS/releases/download/v0.1.185/ProjectCane-v0.1.185-unsigned.ipa",
+          "size": 13933947,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.1.184",
+          "buildVersion": "0.1.184",
+          "date": "2026-12-11T07:31:20Z",
+          "localizedDescription": "- trace: dump channel contents when an aseg is applied (d16aee1)",
+          "downloadURL": "https://github.com/907470/projectcane-iOS/releases/download/v0.1.184/ProjectCane-v0.1.184-unsigned.ipa",
+          "size": 13936453,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.1.183",
+          "buildVersion": "0.1.183",
+          "date": "2026-12-11T06:56:24Z",
+          "localizedDescription": "- trace: script method calls from splice callbacks (7e03911)\n- Add SideStore source generation and publish step (ed696fc)",
+          "downloadURL": "https://github.com/907470/projectcane-iOS/releases/download/v0.1.183/ProjectCane-v0.1.183-unsigned.ipa",
+          "size": 13926987,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.1.182",
+          "buildVersion": "0.1.182",
+          "date": "2026-12-11T06:50:34Z",
+          "localizedDescription": "- Add SideStore source generation and publish step (ed696fc)",
+          "downloadURL": "https://github.com/907470/projectcane-iOS/releases/download/v0.1.182/ProjectCane-v0.1.182-unsigned.ipa",
+          "size": 13931466,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.1.181",
+          "buildVersion": "0.1.181",
+          "date": "2026-12-11T04:36:25Z",
+          "localizedDescription": "- trace: log script calls made by splice event 10 callbacks (9f5d76e)",
+          "downloadURL": "https://github.com/907470/projectcane-iOS/releases/download/v0.1.181/ProjectCane-v0.1.181-unsigned.ipa",
+          "size": 13931472,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.1.180",
+          "buildVersion": "0.1.180",
+          "date": "2026-12-11T02:24:43Z",
+          "localizedDescription": "- trace: per-world line budget, only log splice event 10 (7d1d0fc)",
+          "downloadURL": "https://github.com/907470/projectcane-iOS/releases/download/v0.1.180/ProjectCane-v0.1.180-unsigned.ipa",
+          "size": 13928862,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.1.179",
+          "buildVersion": "0.1.179",
+          "date": "2026-12-11T02:03:39Z",
+          "localizedDescription": "- trace: splice event path, raise actseg trace cap (81cdcab)",
+          "downloadURL": "https://github.com/907470/projectcane-iOS/releases/download/v0.1.179/ProjectCane-v0.1.179-unsigned.ipa",
+          "size": 13930263,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.1.178",
+          "buildVersion": "0.1.178",
+          "date": "2026-12-11T01:46:07Z",
+          "localizedDescription": "- Project actseg pose weights during asega update, not only at render (e0bd44e)",
+          "downloadURL": "https://github.com/907470/projectcane-iOS/releases/download/v0.1.178/ProjectCane-v0.1.178-unsigned.ipa",
+          "size": 13927436,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.1.177",
+          "buildVersion": "0.1.177",
+          "date": "2026-12-11T01:11:50Z",
+          "localizedDescription": "- Advance pose weights even when no glob passes culling in RenderAloGlobset (ab51dd8)",
+          "downloadURL": "https://github.com/907470/projectcane-iOS/releases/download/v0.1.177/ProjectCane-v0.1.177-unsigned.ipa",
+          "size": 13930965,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.1.176",
+          "buildVersion": "0.1.176",
+          "date": "2026-12-10T23:46:25Z",
+          "localizedDescription": "- trace: dump all pose weights, goals and apactPose ownership per actseg (358c7b2)",
+          "downloadURL": "https://github.com/907470/projectcane-iOS/releases/download/v0.1.176/ProjectCane-v0.1.176-unsigned.ipa",
+          "size": 13924611,
+          "minOSVersion": "15.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": []
+}
