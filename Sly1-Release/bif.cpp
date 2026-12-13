@@ -2593,6 +2593,7 @@ CRef RefOpDeferObjectUpdate(int argc, CRef* argv, CFrame* pframe)
     // Do not require CID_ALO yet. The original directly writes the field.
     ALO* plo = static_cast<ALO*>(argv[0].m_pbasic);
     plo->dtUpdatePause = RefAsF32(argv[1]);
+    CANE_TRACE("defer-object-update oid=%d pause=%.1f", static_cast<int>(plo->oid), plo->dtUpdatePause);
 
     return refRet;
 }

@@ -401,6 +401,14 @@ int FFilterSpliceEvent(ALO* plo, SYMEVID symevid, int cargs, void** ppvargs)
 		if (plo->dtUpdatePause <= 0.0f)
 			return 0;
 
+		{
+			static int s_cnt = 0;
+			if (s_cnt < 40 && cane_trace::Enabled())
+			{
+				++s_cnt;
+				CANE_TRACE("OnUpdate suppressed by pause oid=%d pause=%.1f", static_cast<int>(plo->oid), plo->dtUpdatePause);
+			}
+		}
 		plo->dtUpdatePause -= *static_cast<float*>(ppvargs[0]);
 		return plo->dtUpdatePause > 0.0f;
 
