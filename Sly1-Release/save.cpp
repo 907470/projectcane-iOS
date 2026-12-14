@@ -10,6 +10,9 @@
 #include "Input.h"
 #include "content.h"
 #include "../platform/platform.h"
+#ifdef CANE_IOS
+#include "ios/ios_support.h"
+#endif
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
@@ -560,7 +563,32 @@ void ApplySavedVideoSettings(VIDEOSAVESETTINGS settings)
 
 std::filesystem::path SaveDirectory()
 {
+#ifdef CANE_IOS
+    // Keep saves in the app's Documents folder so they show up in the Files app
+    // (On My iPhone > ProjectCane > Saves) and can be backed up or swapped by hand.
+    static const std::filesystem::path dir = []
+    {
+        namespace fs = std::filesystem;
+        std::error_code ec;
+        const fs::path newDir = cane::ios::DocumentsDirectory() / "Saves";
+        const fs::path oldDir = cane::UserDirectory() / "Saves";
+        fs::create_directories(newDir, ec);
+        // One-time move of saves written by earlier builds.
+        if (fs::is_directory(oldDir, ec) && oldDir != newDir)
+        {
+            for (const auto& entry : fs::directory_iterator(oldDir, ec))
+            {
+                const fs::path dest = newDir / entry.path().filename();
+                if (!fs::exists(dest, ec))
+                    fs::copy_file(entry.path(), dest, ec);
+            }
+        }
+        return newDir;
+    }();
+    return dir;
+#else
     return cane::UserDirectory() / "Saves";
+#endif
 }
 
 std::filesystem::path SaveSlotPath(int slot)
