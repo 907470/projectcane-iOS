@@ -1,4 +1,5 @@
 #include "sm.h"
+#include "cane_trace.h"
 #include "aseg.h"
 
 SM* NewSm()
@@ -273,6 +274,7 @@ void SetSmaGoal(SMA* psma, OID oid)
 	if (ismsGoal == psma->ismsGoal)
 		return;
 
+	CANE_TRACE("sma set-goal owner oid=%d goal oid=%d goal=%d cur=%d", psma->paloRoot ? static_cast<int>(psma->paloRoot->oid) : -1, static_cast<int>(oid), ismsGoal, static_cast<int>(psma->ismsCur));
 	psma->ismsGoal = ismsGoal;
 
 	// Bit 1 means the current transition may be interrupted when the goal changes.
@@ -373,6 +375,7 @@ void ChooseSmaTransition(SMA* psma)
 	if (psma == nullptr || psma->psm == nullptr)
 		return;
 
+	CANE_TRACE("sma choose owner oid=%d cur=%d goal=%d next=%d", psma->paloRoot ? static_cast<int>(psma->paloRoot->oid) : -1, static_cast<int>(psma->ismsCur), static_cast<int>(psma->ismsGoal), static_cast<int>(psma->ismsNext));
 	SM* psm = psma->psm;
 	auto FinishWithoutTransition = [psma]()
 	{
@@ -577,6 +580,7 @@ void ChooseSmaTransition(SMA* psma)
 
 			if (psmtChosen->paseg != nullptr)
 			{
+				CANE_TRACE("sma apply aseg oid=%d owner oid=%d cur=%d goal=%d", static_cast<int>(((ALO*)psmtChosen->paseg)->oid), psma->paloRoot ? static_cast<int>(psma->paloRoot->oid) : -1, static_cast<int>(psma->ismsCur), static_cast<int>(psma->ismsGoal));
 				ApplyAseg(psmtChosen->paseg, psma->paloRoot, tLocal, svtLocal, psma->grfapl, &psma->pasegaCur);
 
 				if (psma->pasegaCur != nullptr)
