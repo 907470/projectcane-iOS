@@ -339,6 +339,8 @@ static bool CaneTraceEvt(SYMID symidEvent, LO* plo)
 {
     if (static_cast<int>(symidEvent) == 10)
         return true;
+    if (plo != nullptr && plo->oid == 5 && g_cframe >= 245 && g_cframe <= 330)
+        return true;
     if (plo == nullptr || (plo->oid != 1859 && plo->oid != 1879))
         return false;
     static int s_budget = 600;

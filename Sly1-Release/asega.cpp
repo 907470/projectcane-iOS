@@ -1502,6 +1502,13 @@ void SetAsegaPriority(ASEGA* pasega, int nPriority)
 
 void SendAsegaMessage(ASEGA* pasega, MSGID msgid, void* pv)
 {
+    if (msgid == MSGID_label)
+    {
+        int nSub = 0;
+        for (MQ* pq = pasega->pmqFirst.get(); pq != nullptr; pq = pq->pmqNext.get())
+            ++nSub;
+        CANE_TRACE("label msg: aseg subscribers=%d root oid=%d", nSub, pasega->paloRoot ? static_cast<int>(pasega->paloRoot->oid) : -1);
+    }
     if (pasega->paloRoot != nullptr)
         pasega->paloRoot->pvtlo->pfnSendLoMessage(pasega->paloRoot, msgid, pv);
 
